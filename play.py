@@ -17,7 +17,8 @@ FILES = 'abcdefghi'
 
 
 def default_engine():
-    return os.path.join(HERE, 'rust', 'target', 'release', EXE)
+    beside = os.path.join(HERE, EXE)                 # the Windows release zip puts qbr.exe next to this script
+    return beside if os.path.exists(beside) else os.path.join(HERE, 'rust', 'target', 'release', EXE)
 
 
 def apply_moves(engine, moves):
