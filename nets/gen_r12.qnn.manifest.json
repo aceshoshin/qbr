@@ -1,0 +1,154 @@
+{
+ "schema": "qbr-nnue-manifest-v3i",
+ "blob_version": 3,
+ "feature_convention": "qbr-nnue-sparse-l2-scalars-v3i",
+ "feature_schema_sha256": "f5fe32716c46cf86ad328bdd4db282dd55c0660ee6bbf924e55035d4bf4365dc",
+ "accumulator_decision": "OPEN per V7_INTERDICT_AMENDMENT.md:117-119: freeze a tight-bound i16 proof or an i32 accumulator/kernel BEFORE training; the inherited i16 proof is void (279*127=35433>32767). This harness executes int32 lanes; that is not the sealed freeze.",
+ "feature_layout": {
+  "B0H": [
+   291,
+   355
+  ],
+  "B0V": [
+   355,
+   419
+  ],
+  "B1H": [
+   419,
+   483
+  ],
+  "B1V": [
+   483,
+   547
+  ],
+  "bfs_distance": [
+   549,
+   551
+  ],
+  "distance_normalizer": 80.0,
+  "feature_convention": "qbr-nnue-sparse-l2-scalars-v3i",
+  "feature_transform_input": [
+   0,
+   547
+  ],
+  "horizontal_walls": [
+   162,
+   226
+  ],
+  "input_dim": 555,
+  "interdiction_normalizer": 10.0,
+  "interdiction_scalars": [
+   553,
+   555
+  ],
+  "l2_scalar_input": [
+   547,
+   555
+  ],
+  "p0_pawn": [
+   0,
+   81
+  ],
+  "p1_pawn": [
+   81,
+   162
+  ],
+  "scalar_input_dim": 8,
+  "scalar_order": [
+   "p0_walls",
+   "p1_walls",
+   "p0_bfs_distance",
+   "p1_bfs_distance",
+   "p0_tight_edges",
+   "p1_tight_edges",
+   "a0_interdiction",
+   "a1_interdiction"
+  ],
+  "sparse_input_dim": 547,
+  "stm": 290,
+  "structurally_dead_indices": {
+   "note": "goal-row pawn bits are terminal-only; sealed law keeps them IN the layout",
+   "p0_goal_row_pawn": [
+    72,
+    81
+   ],
+   "p1_goal_row_pawn": [
+    81,
+    90
+   ]
+  },
+  "tight_edge_normalizer": 144.0,
+  "tight_edges": [
+   551,
+   553
+  ],
+  "version": 3,
+  "vertical_walls": [
+   226,
+   290
+  ],
+  "wall_count": [
+   547,
+   549
+  ],
+  "wall_count_normalizer": 10.0
+ },
+ "target_layout": {
+  "frame": "side-to-move",
+  "logistic_scale": 300.0,
+  "mate_threshold": 29000,
+  "search_score_transform": "sigmoid(score / logistic_scale)",
+  "search_score_units": "centisteps",
+  "stored_target": "win_probability",
+  "version": 3
+ },
+ "blob_sha256": "1c20e8a99eb85bf93cfa4b39bce6569fcaf7f3634951ef6441faf76849bd62da",
+ "blob_bytes": 149716,
+ "architecture": {
+  "dims": [
+   547,
+   8,
+   256,
+   32,
+   1
+  ],
+  "feature_transform": "sparse-binary only",
+  "l2_input": "concat(clipped_ft, dense_scalars)",
+  "hidden_activation": "clipped_relu_[0,1]",
+  "output": "linear_centisteps (fixed-point logit * fitted cp scale)"
+ },
+ "quantization": {
+  "weight_dtype": "int8",
+  "bias_dtype": "int32",
+  "weight_scale": 64.0,
+  "activation_scale": 64.0,
+  "output_scale": 4096.0,
+  "centisteps_per_logit": 300.0,
+  "rounding": "nearest_half_away_from_zero",
+  "byte_order": "little-endian",
+  "weight_clip": [
+   -1.984375,
+   1.984375
+  ]
+ },
+ "overflow": {
+  "proof": "bias + max_active*max_abs_weight (FT); bias + qmax*L1(weight) (later)",
+  "max_active_sparse": 279,
+  "ft_accumulator": {
+   "width": "int32",
+   "bound": 36230,
+   "limit": 2147483647
+  },
+  "hidden_accumulator": {
+   "width": "int32",
+   "bound": 117457,
+   "limit": 2147483647
+  },
+  "output_accumulator": {
+   "width": "int32",
+   "bound": 262374,
+   "limit": 2147483647
+  },
+  "safe": true
+ }
+}

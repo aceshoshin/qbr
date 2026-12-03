@@ -1,0 +1,13 @@
+[target.x86_64-pc-windows-gnu]
+# Use Rust's bundled linker.  This keeps the std-only crate independently
+# buildable when a GNU Rust toolchain is installed without an external GCC.
+# Every execution host builds its own binary; target-cpu=native artifacts are
+# deliberately machine-local and must never be copied between laptop and box.
+rustflags = ["-C", "link-self-contained=yes", "-C", "target-cpu=native"]
+
+[target.x86_64-unknown-linux-gnu]
+# SPEEDUP-NATIVE-1 (2026-08-29): the native policy above only ever applied to
+# the windows target; linux boxes were silently building baseline x86-64
+# (zero AVX on an AVX-512 host). Same machine-local rule: never copy native
+# artifacts between hosts.
+rustflags = ["-C", "target-cpu=native"]
